@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Footprint Digital – Marketing digital e análise de dados na era digital</title>
+<meta name="description" content="Footprint Digital: marketing digital, análise de dados e monitorização de feedback e pontuações em plataformas GEO.">
+<meta name="theme-color" content="#070F1E">
+<meta property="og:title" content="Footprint Digital – Era Digital">
+<meta property="og:description" content="Marketing digital, análise de dados e verificação de feedback e pontuações em plataformas GEO.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Michroma&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070F1E; --panel:#0D1A30; --panel2:#112240; --line:#1E3556;
+  --text:#E6F1F8; --muted:#9FB3C8; --cyan:#2EE6F5; --violet:#8B7CF6; --ink:#04101C;
+  --head:"Exo 2","Trebuchet MS",Arial,sans-serif;
+  --wide:"Michroma","Exo 2",Arial,sans-serif;
+  --body:"Source Sans 3","Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--body);font-size:1.0625rem;line-height:1.65;color:var(--text);background:var(--bg)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:var(--head);line-height:1.12;letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,4vw,2.5rem);margin-bottom:14px}
+h3{font-size:1.2rem;margin-bottom:6px}
+section{padding:84px 0}
+.lead{max-width:62ch;color:var(--muted)}
+.grad{background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+header{position:sticky;top:0;z-index:20;background:rgba(7,15,30,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;font:400 .82rem var(--wide);letter-spacing:.02em}
+.logo img{width:38px;height:38px;border-radius:50%;box-shadow:0 0 0 1.5px var(--line)}
+nav ul{display:flex;gap:24px;list-style:none;padding:0}
+nav a{text-decoration:none;font-weight:600;font-size:.98rem;color:var(--muted)}
+nav a:hover{color:var(--cyan)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:600 .95rem var(--body);color:var(--text);cursor:pointer}
+@media(max-width:800px){
+  .menu-btn{display:block}
+  nav{position:absolute;left:0;right:0;top:66px;background:var(--bg);border-bottom:1px solid var(--line);display:none}
+  nav.open{display:block}
+  nav ul{flex-direction:column;gap:0;padding:8px 22px 16px}
+  nav li a{display:block;padding:12px 0}
+}
+
+.hero{padding:60px 0 90px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-10%;top:-20%;width:70%;aspect-ratio:1;background:radial-gradient(circle,rgba(46,230,245,.16),rgba(139,124,246,.08) 45%,transparent 70%);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;position:relative}
+.hero h1{font-size:clamp(2.2rem,5.6vw,3.8rem);font-weight:800;margin-bottom:20px}
+.hero p{font-size:1.2rem;color:var(--muted);max-width:48ch;margin-bottom:30px}
+.hero-logo{width:100%;max-width:440px;justify-self:center;border-radius:50%;box-shadow:0 0 70px rgba(46,230,245,.28);animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){.hero-logo{animation:none}html{scroll-behavior:auto}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero-logo{max-width:300px;order:-1}}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:13px 24px;border-radius:10px;font:700 1rem var(--head);text-decoration:none;border:2px solid var(--cyan);cursor:pointer;color:var(--text);background:transparent}
+.btn.primary{background:linear-gradient(90deg,var(--cyan),#6fb6ff);border-color:transparent;color:var(--ink)}
+.btn.primary:hover{filter:brightness(1.1)}
+.btn.ghost:hover{background:rgba(46,230,245,.12)}
+
+.about{background:var(--panel);border-block:1px solid var(--line)}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.facts{display:grid;gap:14px}
+.fact{padding:16px 18px;border-left:3px solid var(--cyan);background:var(--panel2);border-radius:0 10px 10px 0}
+.fact b{font-family:var(--head)}
+@media(max-width:820px){.about .wrap{grid-template-columns:1fr}}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:34px}
+.svc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+.svc svg{width:34px;height:34px;margin-bottom:12px;stroke:var(--cyan);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.svc p{color:var(--muted);font-size:1rem}
+.svc.key{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:center;border-color:var(--cyan);background:linear-gradient(120deg,var(--panel2),var(--panel))}
+.svc.key svg{grid-row:span 2;width:56px;height:56px;margin:0}
+.svc.key ul{grid-column:2;margin:8px 0 0 18px;color:var(--muted);font-size:1rem}
+@media(max-width:600px){.svc.key{grid-template-columns:1fr}.svc.key svg{grid-row:auto}.svc.key ul{grid-column:1}}
+
+.process{background:var(--panel);border-block:1px solid var(--line)}
+.steps{list-style:none;padding:0;margin-top:34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px;counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--violet);padding-top:14px}
+.steps li::before{content:counter(s);font:800 2rem var(--head);color:var(--cyan);display:block}
+.steps p{color:var(--muted);font-size:1rem}
+
+.faq{max-width:760px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font:700 1.1rem var(--head);list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--cyan)}
+details[open] summary::after{content:"–"}
+summary::-webkit-details-marker{display:none}
+details p{margin-top:10px;color:var(--muted)}
+
+.contact{background:var(--panel);border-top:1px solid var(--line)}
+.contact .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px}
+.info{list-style:none;padding:0;margin-top:24px;display:grid;gap:16px}
+.info b{display:block;font-family:var(--head)}
+.info a{color:var(--cyan)}
+form{display:grid;gap:14px}
+label{font-weight:600;font-size:.95rem;display:grid;gap:6px}
+input,textarea{font:inherit;color:var(--text);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;width:100%}
+input:focus,textarea:focus{border-color:var(--cyan);outline:none;box-shadow:0 0 0 3px rgba(46,230,245,.25)}
+textarea{min-height:130px;resize:vertical}
+.form-note{font-size:.9rem;color:var(--muted)}
+@media(max-width:820px){.contact .wrap{grid-template-columns:1fr}}
+
+footer{padding:34px 0;font-size:.95rem;color:var(--muted);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#inicio" aria-label="Footprint Digital – início">
+      <img src="img/favicon.png" alt="" width="38" height="38">
+      FOOTPRINT DIGITAL
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Principal">
+      <ul>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#processo">Como trabalhamos</a></li>
+        <li><a href="#faq">Perguntas</a></li>
+        <li><a href="#contactos">Contactos</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <h1>Marketing e dados para o seu negócio crescer na <span class="grad">era digital</span>.</h1>
+      <p>Criamos estratégias de marketing digital, analisamos os seus dados e verificamos o feedback e as pontuações da sua marca nas plataformas GEO.</p>
+      <div class="btns">
+        <a class="btn primary" href="#contactos">Pedir orçamento</a>
+        <a class="btn ghost" href="#servicos">Ver serviços</a>
+      </div>
+    </div>
+    <img class="hero-logo" src="img/logo.jpg" alt="Logótipo Footprint Digital: pegada com circuitos e código binário, e a frase Era Digital" width="440" height="440">
+  </div>
+</section>
+
+<section class="about" id="sobre">
+  <div class="wrap">
+    <div>
+      <h2>Quem somos</h2>
+      <p class="lead">A Footprint Digital é uma empresa de marketing digital e análise de dados. Ajudamos negócios a perceber como são vistos online, a melhorar a sua imagem e a tomar decisões com base em números.</p>
+      <p class="lead" style="margin-top:14px">Cada ação deixa uma pegada digital. Medimos essa pegada, interpretamos os resultados e transformamo-los em crescimento.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>Missão.</b> Transformar dados e feedback em decisões que fazem a marca crescer.</div>
+      <div class="fact"><b>Visão.</b> Ser a referência em marketing e análise de dados na era digital.</div>
+      <div class="fact"><b>Valores.</b> Transparência, rigor, resultados e respeito pela privacidade.</div>
+    </div>
+  </div>
+</section>
+
+<section id="servicos">
+  <div class="wrap">
+    <h2>O que fazemos</h2>
+    <p class="lead">Três áreas que se complementam: chegar ao público, perceber os números e acompanhar a reputação.</p>
+    <div class="grid">
+      <article class="svc key">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><path d="M9 9.5l2 2 4-4"/></svg>
+        <h3>Verificação de feedback e pontuações em plataformas GEO</h3>
+        <p>Acompanhamos como os clientes avaliam o seu negócio nas plataformas de localização e avaliação.</p>
+        <ul>
+          <li>Recolha e verificação de avaliações e classificações</li>
+          <li>Análise de comentários: o que elogiam e o que criticam</li>
+          <li>Comparação da sua pontuação com a da concorrência</li>
+          <li>Recomendações para subir a classificação</li>
+        </ul>
+      </article>
+      <article class="svc">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 16V9m6 7V5m6 11v-4"/></svg>
+        <h3>Análise de dados</h3>
+        <p>Relatórios e painéis claros sobre vendas, audiência e desempenho das campanhas.</p>
+      </article>
+      <article class="svc">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l15-6v14L3 13z"/><path d="M7 14l1.5 6H11l-1.5-5.5"/></svg>
+        <h3>Marketing digital</h3>
+        <p>Campanhas pagas, e-mail marketing e estratégia para atrair e fidelizar clientes.</p>
+      </article>
+      <article class="svc">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>
+        <h3>Redes sociais</h3>
+        <p>Planeamento de conteúdos, publicações e gestão da comunidade.</p>
+      </article>
+      <article class="svc">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        <h3>Reputação online</h3>
+        <p>Resposta a avaliações e plano para proteger e reforçar a imagem da marca.</p>
+      </article>
+      <article class="svc">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <h3>Consultoria</h3>
+        <p>Acompanhamento regular e recomendações práticas, com base nos dados.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="processo">
+  <div class="wrap">
+    <h2>Como trabalhamos</h2>
+    <p class="lead">Um processo simples, em quatro etapas.</p>
+    <ol class="steps">
+      <li><h3>Conversa</h3><p>Percebemos o seu negócio, objetivos e público.</p></li>
+      <li><h3>Recolha e diagnóstico</h3><p>Reunimos os dados e verificamos as avaliações e pontuações atuais.</p></li>
+      <li><h3>Ação</h3><p>Aplicamos as melhorias e lançamos as campanhas.</p></li>
+      <li><h3>Relatório</h3><p>Medimos os resultados e ajustamos todos os meses.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Perguntas frequentes</h2>
+    <div class="faq">
+      <details><summary>O que são plataformas GEO?</summary><p>São plataformas ligadas à localização, onde os clientes encontram e avaliam negócios, como mapas e diretórios com classificações. Verificamos o que dizem sobre a sua marca e a pontuação que recebe.</p></details>
+      <details><summary>O que é uma pegada digital?</summary><p>É o rasto de informação que uma marca ou pessoa deixa online: publicações, avaliações, pesquisas e dados partilhados.</p></details>
+      <details><summary>Quanto custa um serviço?</summary><p>Depende do que precisa. Peça um orçamento sem compromisso e respondemos com uma proposta clara.</p></details>
+      <details><summary>Recebo relatórios dos resultados?</summary><p>Sim. Recebe relatórios periódicos, em linguagem simples, com os números e as ações recomendadas.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contactos">
+  <div class="wrap">
+    <div>
+      <h2>Fale connosco</h2>
+      <p class="lead">Conte-nos o que precisa. Respondemos o mais depressa possível.</p>
+      <ul class="info">
+        <li><b>E-mail</b><a data-fill="email-link" href="#">footprintdig@gmail.com</a></li>
+        <li><b>Instagram</b><a data-fill="instagram" href="#">@era-digital-follower</a></li>
+        <li data-opt><b>Telefone / WhatsApp</b><a data-fill="phone-link" href="#"></a></li>
+        <li data-opt><b>Morada</b><span data-fill="address"></span></li>
+        <li data-opt><b>Horário</b><span data-fill="hours"></span></li>
+      </ul>
+    </div>
+    <form id="form" novalidate>
+      <label>Nome<input name="nome" required autocomplete="name"></label>
+      <label>E-mail<input name="email" type="email" required autocomplete="email"></label>
+      <label>Mensagem<textarea name="msg" required></textarea></label>
+      <div class="btns">
+        <button class="btn primary" type="submit">Enviar por e-mail</button>
+        <button class="btn ghost" type="button" id="wa" hidden>Enviar por WhatsApp</button>
+      </div>
+      <p class="form-note" id="note" role="status">Ao enviar, abre-se a sua aplicação de e-mail com a mensagem pronta.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Footprint Digital – Era Digital. Todos os direitos reservados.</span>
+    <a href="https://github.com/MrChuvane" target="_blank" rel="noopener">GitHub · MrChuvane</a>
+  </div>
+</footer>
+
+<script>
+/* ===== EDITE AQUI OS SEUS DADOS ===== */
+const CONFIG = {
+  email: "footprintdig@gmail.com",
+  instagram: "https://instagram.com/era-digital-follower",
+  instagramLabel: "@era-digital-follower",
+  phone: "",       // opcional, ex.: "+258 84 000 0000"
+  whatsapp: "",    // opcional, só números com indicativo, ex.: "258840000000"
+  address: "",     // opcional
+  hours: ""        // opcional, ex.: "Segunda a sexta, 08h–17h"
+};
+/* ===================================== */
+
+const $ = s => document.querySelector(s);
+const fill = (k, fn) => document.querySelectorAll(`[data-fill="${k}"]`).forEach(fn);
+const drop = e => e.closest("[data-opt]")?.remove();
+fill("email-link", a => { a.href = "mailto:" + CONFIG.email; a.textContent = CONFIG.email; });
+fill("instagram", a => { a.href = CONFIG.instagram; a.textContent = CONFIG.instagramLabel; a.target = "_blank"; a.rel = "noopener"; });
+fill("phone-link", a => CONFIG.phone ? (a.href = "tel:" + CONFIG.phone.replace(/\s/g, ""), a.textContent = CONFIG.phone) : drop(a));
+fill("address", e => CONFIG.address ? e.textContent = CONFIG.address : drop(e));
+fill("hours", e => CONFIG.hours ? e.textContent = CONFIG.hours : drop(e));
+if (CONFIG.whatsapp) $("#wa").hidden = false;
+$("#year").textContent = new Date().getFullYear();
+
+const btn = $(".menu-btn"), nav = $("#menu");
+btn.addEventListener("click", () => { const o = nav.classList.toggle("open"); btn.setAttribute("aria-expanded", o); });
+nav.addEventListener("click", e => { if (e.target.tagName === "A") { nav.classList.remove("open"); btn.setAttribute("aria-expanded", false); } });
+
+function read() {
+  const d = new FormData($("#form"));
+  const nome = d.get("nome").trim(), email = d.get("email").trim(), msg = d.get("msg").trim();
+  if (!nome || !/^\S+@\S+\.\S+$/.test(email) || !msg) {
+    $("#note").textContent = "Preencha o nome, um e-mail válido e a mensagem.";
+    return null;
+  }
+  return { nome, email, msg };
+}
+$("#form").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = read(); if (!v) return;
+  const body = `${v.msg}\n\n— ${v.nome} (${v.email})`;
+  location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Contacto pelo site – " + v.nome)}&body=${encodeURIComponent(body)}`;
+  $("#note").textContent = "A abrir a sua aplicação de e-mail…";
+});
+$("#wa").addEventListener("click", () => {
+  const v = read(); if (!v) return;
+  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(`Olá, sou ${v.nome} (${v.email}). ${v.msg}`)}`, "_blank", "noopener");
+});
+</script>
+</body>
+</html>
